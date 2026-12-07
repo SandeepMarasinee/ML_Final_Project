@@ -1,0 +1,5 @@
+dataset,train_rows,train_units,test_rows,test_units,rul_rows,missing_vals,dup_rows,life_min,life_median,life_max,test_len_min,test_len_max,test_RUL_min,test_RUL_max
+FD001,20631,100,13096,100,100,0,0,128,199,362,31,303,7,145
+FD002,53759,260,33991,259,259,0,0,128,199,378,21,367,6,194
+FD003,24720,100,16596,100,100,0,0,145,220,525,38,475,6,145
+FD004,61249,249,41214,248,248,0,0,128,234,543,19,486,6,195

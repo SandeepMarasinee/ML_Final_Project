@@ -1,0 +1,177 @@
+1. Dataset overview
+  FD001: 1 operating condition, 1 fault mode (HPC)
+  FD002: 6 operating conditions, 1 fault mode (HPC)
+  FD003: 1 operating condition, 2 fault modes (HPC + Fan)
+  FD004: 6 operating conditions, 2 fault modes (HPC + Fan)
+
+dataset       FD001  FD002  FD003  FD004
+train_rows    20631  53759  24720  61249
+train_units     100    260    100    249
+test_rows     13096  33991  16596  41214
+test_units      100    259    100    248
+rul_rows        100    259    100    248
+missing_vals      0      0      0      0
+dup_rows          0      0      0      0
+life_min        128    128    145    128
+life_median     199    199    220    234
+life_max        362    378    525    543
+test_len_min     31     21     38     19
+test_len_max    303    367    475    486
+test_RUL_min      7      6      6      6
+test_RUL_max    145    194    145    195
+  dtypes: {dtype('float64'): 22, dtype('int64'): 5}
+
+2. Engine lifetimes
+  FD001: mean=206.3  std=46.3  skew=1.03
+  FD002: mean=206.8  std=46.8  skew=0.99
+  FD003: mean=247.2  std=86.5  skew=1.42
+  FD004: mean=246.0  std=73.1  skew=0.91
+saved 01_train_lifetimes.png
+
+3. Test set: observed cycles vs true RUL
+  FD001: observed cycles median=134, true RUL median=86, corr(observed, RUL)=-0.60, RUL>125: 11%
+  FD002: observed cycles median=132, true RUL median=80, corr(observed, RUL)=-0.68, RUL>125: 22%
+  FD003: observed cycles median=148, true RUL median=78, corr(observed, RUL)=-0.48, RUL>125: 15%
+  FD004: observed cycles median=154, true RUL median=88, corr(observed, RUL)=-0.41, RUL>125: 27%
+saved 02_test_observed_vs_rul.png
+
+4. Operating conditions
+  FD001: distinct (rounded) operating settings = 1
+        op_setting_1: [-0.0087, 0.0087]  op_setting_2: [-0.0006, 0.0006]  op_setting_3: [100, 100]
+  FD002: distinct (rounded) operating settings = 6
+        op_setting_1: [0, 42.01]  op_setting_2: [0, 0.842]  op_setting_3: [60, 100]
+  FD003: distinct (rounded) operating settings = 1
+        op_setting_1: [-0.0086, 0.0086]  op_setting_2: [-0.0006, 0.0007]  op_setting_3: [100, 100]
+  FD004: distinct (rounded) operating settings = 6
+        op_setting_1: [0, 42.01]  op_setting_2: [0, 0.842]  op_setting_3: [60, 100]
+saved 03_operating_settings.png
+  FD002: regime sizes = [8044, 8096, 8122, 8002, 8037, 13458]
+  FD004: regime sizes = [9238, 9224, 9091, 9139, 9162, 15395]
+
+5. Sensor variability
+  Standard deviation per column (train):
+                FD001     FD002    FD003     FD004
+op_setting_1   0.0022   14.7474   0.0022   14.7807
+op_setting_2   0.0003    0.3100   0.0003    0.3107
+op_setting_3   0.0000   14.2377   0.0000   14.2520
+sensor_1       0.0000   26.3897   0.0000   26.4368
+sensor_2       0.5001   37.2894   0.5230   37.3426
+sensor_3       6.1311  105.9463   6.8104  106.1676
+sensor_4       9.0006  119.1234   9.7732  119.3276
+sensor_5       0.0000    3.6138   0.0000    3.6229
+sensor_6       0.0014    5.4318   0.0181    5.4440
+sensor_7       0.8851  146.0053   3.4373  146.8802
+sensor_8       0.0710  145.2098   0.1583  145.3482
+sensor_9      22.0829  335.8120  19.9803  336.9275
+sensor_10      0.0000    0.1275   0.0035    0.1277
+sensor_11      0.2671    3.2324   0.3001    3.2435
+sensor_12      0.7376  137.6595   3.2553  138.4791
+sensor_13      0.0719  128.0683   0.1581  128.1979
+sensor_14     19.0762   84.8379  16.5041   85.6705
+sensor_15      0.0375    0.7493   0.0605    0.7504
+sensor_16      0.0000    0.0047   0.0000    0.0047
+sensor_17      1.5488   27.7545   1.7615   27.8083
+sensor_18      0.0000  145.3280   0.0000  145.4725
+sensor_19      0.0000    5.3641   0.0000    5.3694
+sensor_20      0.1807    9.8693   0.2489    9.9364
+sensor_21      0.1083    5.9216   0.1492    5.9627
+
+  Number of unique values per column (train):
+              FD001  FD002  FD003  FD004
+op_setting_1    158    536    160    536
+op_setting_2     13    105     14    105
+op_setting_3      1      2      1      2
+sensor_1          1      6      1      6
+sensor_2        310   1590    334   1704
+sensor_3       3012  12305   3358  13558
+sensor_4       4051  15411   4383  17353
+sensor_5          1      6      1      6
+sensor_6          2     14     17     46
+sensor_7        513   2067   1854   5926
+sensor_8         53    897    161   1038
+sensor_9       6403  22434   7114  25297
+sensor_10         1      9      4     21
+sensor_11       159    681    170    737
+sensor_12       427   1672   1772   5627
+sensor_13        56    514    163    483
+sensor_14      6078  14905   6320  15938
+sensor_15      1918   8464   3122  11915
+sensor_16         1      2      1      2
+sensor_17        13     53     12     54
+sensor_18         1      6      1      6
+sensor_19         1      2      1      2
+sensor_20       120    510    165    652
+sensor_21      4745  17837   6440  21574
+
+  FD001: constant within regime: ['sensor_1', 'sensor_5', 'sensor_10', 'sensor_16', 'sensor_18', 'sensor_19']
+  FD002: constant within regime: ['sensor_1', 'sensor_5', 'sensor_16', 'sensor_18', 'sensor_19']
+  FD003: constant within regime: ['sensor_1', 'sensor_5', 'sensor_16', 'sensor_18', 'sensor_19']
+  FD004: constant within regime: ['sensor_1', 'sensor_5', 'sensor_16', 'sensor_18', 'sensor_19']
+
+6. Sensor correlation with RUL (Spearman, within regime)
+           FD001  FD002  FD003  FD004
+sensor_1     NaN    NaN    NaN    NaN
+sensor_2  -0.629 -0.586 -0.648 -0.559
+sensor_3  -0.606 -0.574 -0.673 -0.616
+sensor_4  -0.702 -0.682 -0.725 -0.685
+sensor_5     NaN    NaN    NaN    NaN
+sensor_6  -0.128 -0.358 -0.253 -0.229
+sensor_7   0.679  0.494 -0.079 -0.102
+sensor_8  -0.574 -0.402 -0.739 -0.559
+sensor_9  -0.322 -0.285 -0.589 -0.527
+sensor_10    NaN  0.078 -0.431 -0.304
+sensor_11 -0.718 -0.714 -0.758 -0.724
+sensor_12  0.693  0.520 -0.091 -0.109
+sensor_13 -0.573 -0.403 -0.740 -0.559
+sensor_14 -0.202 -0.156 -0.490 -0.425
+sensor_15 -0.666 -0.677 -0.090 -0.139
+sensor_16    NaN    NaN    NaN    NaN
+sensor_17 -0.629 -0.601 -0.700 -0.639
+sensor_18    NaN    NaN    NaN    NaN
+sensor_19    NaN    NaN    NaN    NaN
+sensor_20  0.653  0.471  0.087  0.076
+sensor_21  0.657  0.463  0.088  0.077
+saved 04_sensor_rul_correlation.png
+
+7. Degradation trends (FD001)
+  informative FD001 sensors (15): ['sensor_2', 'sensor_3', 'sensor_4', 'sensor_6', 'sensor_7', 'sensor_8', 'sensor_9', 'sensor_11', 'sensor_12', 'sensor_13', 'sensor_14', 'sensor_15', 'sensor_17', 'sensor_20', 'sensor_21']
+saved 05_fd001_sensor_trends.png
+
+8. Sensor correlations (FD001)
+saved 06_fd001_correlation_heatmap.png
+  Most correlated sensor pairs (|r|):
+     sensor_9 ~ sensor_14 r = +0.963
+    sensor_11 ~ sensor_12 r = -0.847
+     sensor_4 ~ sensor_11 r = +0.830
+     sensor_8 ~ sensor_13 r = +0.826
+     sensor_7 ~ sensor_11 r = -0.823
+     sensor_4 ~ sensor_12 r = -0.816
+     sensor_7 ~ sensor_12 r = +0.813
+     sensor_4 ~ sensor_7  r = -0.793
+
+9. Operating condition effect (FD002)
+saved 07_fd002_condition_normalisation.png
+  sensor_11 Spearman corr with RUL: raw = -0.170, regime-normalized = -0.714
+
+10. RUL distribution
+saved 08_rul_distribution.png
+  Sensor mean shift, first 30 vs last 30 cycles (std units):
+sensor_11    2.28
+sensor_4     2.22
+sensor_12   -2.19
+sensor_7    -2.14
+sensor_15    2.10
+sensor_21   -2.08
+sensor_20   -2.07
+sensor_17    1.99
+sensor_2     1.98
+sensor_3     1.93
+sensor_13    1.83
+sensor_8     1.82
+sensor_9     1.41
+sensor_14    1.14
+sensor_6     0.32
+  FD001: train rows with RUL > 125: 38.9%
+  FD002: train rows with RUL > 125: 39.1%
+  FD003: train rows with RUL > 125: 49.0%
+  FD004: train rows with RUL > 125: 48.8%

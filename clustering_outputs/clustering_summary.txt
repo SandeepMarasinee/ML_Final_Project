@@ -1,0 +1,101 @@
+
+A. Operating regimes (FD004)
+  61249 rows, 3 standardized settings; reference labels from rounding the settings: 6 regimes
+saved A1_regimes_vat.png
+           SSE  Silhouette  Davies-Bouldin  Calinski-Harabasz      PC     MPC      PE      XB
+k                                                                                            
+2   80992.6078      0.6218          0.6086       7.770337e+04  0.8318  0.6636  0.2764  0.1318
+3   19153.5911      0.8037          0.3099       2.631540e+05  0.8827  0.8241  0.2373  0.0294
+4    6390.2631      0.8508          0.2197       5.666023e+05  0.9033  0.8711  0.2154  0.0466
+5    1288.5203      0.9303          0.1071       2.168085e+06  0.9627  0.9533  0.0912  0.0177
+6       0.2669      0.9970          0.0045       8.432064e+09  1.0000  1.0000  0.0002  0.0000
+7       0.2121      0.9289          0.1131       8.844210e+09  0.9778  0.9741  0.0385  0.1874
+8       0.1789      0.8958          0.1934       9.001525e+09  0.9648  0.9597  0.0610  0.1562
+9       0.1452      0.8597          0.2562       9.695643e+09  0.9565  0.9511  0.0803  0.4239
+10      0.1124      0.8264          0.3034       1.115554e+10  0.9430  0.9367  0.1037  0.3378
+  Best k per index: Silhouette=6, Davies-Bouldin=6, Calinski-Harabasz=10, PC=6, MPC=6, PE=6, XB=6, SSE (elbow)=6
+saved A2_regimes_validity.png
+  k=6 agreement with reference regimes: ARI K-means = 1.0000, ARI FCM (max membership) = 1.0000
+  FCM max membership: median 1.0000, min 0.9999
+saved A3_regimes_clusters.png
+
+B. Health states (FD001)
+  20631 rows, 14 sensors (10-cycle rolling mean, standardized)
+saved B1_health_vat.png
+  Spearman correlation between VAT position and RUL: +0.021
+           SSE  Silhouette  Davies-Bouldin  Calinski-Harabasz      PC     MPC      PE      XB
+k                                                                                            
+2  136302.1322      0.4501          0.8537         23085.3340  0.7607  0.5215  0.3839  0.1598
+3   86333.4567      0.4115          0.8626         24192.2444  0.6817  0.5225  0.5695  0.1765
+4   65785.2212      0.4182          0.8623         23312.3917  0.5808  0.4410  0.7844  0.3049
+5   52633.5205      0.3549          0.9339         23140.6468  0.5613  0.4516  0.8677  0.2582
+6   45872.5298      0.3220          0.9845         21847.8677  0.5004  0.4004  1.0172  0.2985
+7   40475.9810      0.3257          0.9513         21091.2913  0.4417  0.3486  1.1658  0.4118
+8   37223.9448      0.2751          1.0409         19914.0543  0.4065  0.3218  1.2764  0.3652
+  Best k per index: Silhouette=2, Davies-Bouldin=2, Calinski-Harabasz=3, PC=2, MPC=3, PE=2, XB=2, SSE (elbow)=3
+saved B2_health_validity.png
+  K-means k=3, clusters ordered by mean RUL:
+    healthy       n= 7,464  RUL mean= 155.2  median=  148  IQR=[111, 190]
+    degrading     n= 9,289  RUL mean= 105.6  median=   97  IQR=[63, 143]
+    near failure  n= 3,878  RUL mean=  21.8  median=   19  IQR=[9, 31]
+  Agreement K-means vs. FCM (argmax): ARI = 0.974
+  Share of FD001 rows whose largest FCM membership is < 0.6: 15.9%
+  Row share of each RUL band assigned to each cluster:
+cluster  healthy  degrading  near failure
+RUL                                      
+0-25       0.000      0.033         0.967
+26-50      0.016      0.541         0.443
+51-100     0.273      0.676         0.051
+101-150    0.497      0.503         0.000
+>150       0.645      0.355         0.000
+  PCA: first 2 components explain 96.5% of variance
+saved B3_health_clusters.png
+
+C. Fault modes (FD003 vs FD001)
+  Features: change in each of 14 sensors from the first 20 to the last 20 cycles of each engine (in early-life std units)
+saved C1_fault_ivat.png
+  FD003:
+        SSE  Silhouette  Davies-Bouldin  Calinski-Harabasz      PC     MPC      PE      XB
+k                                                                                         
+2  558.3250      0.5436          0.7103           147.7350  0.8114  0.6228  0.3199  0.1428
+3  399.5067      0.4638          1.0063           121.4596  0.6856  0.5284  0.5697  0.2705
+4  301.0132      0.4786          0.8126           116.8307  0.6350  0.5133  0.7209  0.1634
+5  246.7152      0.3730          0.9753           111.0208  0.5541  0.4426  0.8843  0.4125
+6  197.3141      0.3797          0.9532           114.5914  0.5306  0.4368  0.9724  0.3235
+7  172.3434      0.3578          0.9571           110.4114  0.4931  0.4086  1.0762  0.5030
+8  148.8571      0.3349          0.9429           110.4656  0.4836  0.4098  1.1306  0.4478
+  Best k per index: Silhouette=2, Davies-Bouldin=2, Calinski-Harabasz=2, PC=2, MPC=2, PE=2, XB=2, SSE (elbow)=6
+saved C2_fault_validity.png
+  FD001 (control, 1 fault mode):
+        SSE  Silhouette  Davies-Bouldin  Calinski-Harabasz      PC     MPC      PE      XB
+k                                                                                         
+2  720.1665      0.3919          0.9867            92.5115  0.7245  0.4490  0.4368  0.1955
+3  528.9273      0.3500          1.0456            79.8730  0.5854  0.3781  0.7284  0.3271
+4  411.3627      0.3387          0.9891            76.9063  0.4954  0.3271  0.9454  0.3477
+5  325.5307      0.3241          0.9569            78.3909  0.4662  0.3328  1.0739  0.1911
+6  289.6517      0.3028          1.0386            72.0678  0.4185  0.3022  1.2179  0.3433
+7  267.5008      0.2682          1.1122            65.6212  0.3749  0.2707  1.3551  0.2583
+8  251.6489      0.2307          1.2277            59.9749  0.3386  0.2441  1.4740  0.4864
+  Best k per index: Silhouette=2, Davies-Bouldin=5, Calinski-Harabasz=2, PC=2, MPC=2, PE=2, XB=5, SSE (elbow)=5
+  Silhouette at k=2: FD003 = 0.544, FD001 = 0.392
+  FD003 K-means k=2 sizes: [44, 56]; K-means vs. FCM ARI = 1.000
+  FD003 FCM c=2: engines with max membership < 0.7: 8 of 100
+  Mean sensor shift per cluster (std units):
+           cluster 0  cluster 1
+sensor_2        2.83       2.86
+sensor_3        3.49       2.50
+sensor_4        3.89       3.56
+sensor_7        9.51      -1.63
+sensor_8        3.66       1.11
+sensor_9        6.66       3.08
+sensor_11       4.65       3.66
+sensor_12       9.84      -1.50
+sensor_13       3.66       1.12
+sensor_14       6.19       2.40
+sensor_15      -4.37       2.85
+sensor_17       3.68       2.74
+sensor_20       3.50      -2.89
+sensor_21       3.59      -2.84
+  cluster 0: median lifetime 286 cycles
+  cluster 1: median lifetime 193 cycles
+saved C3_fault_clusters.png

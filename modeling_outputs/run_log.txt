@@ -1,0 +1,167 @@
+
+FD001
+  train rows 20,631 (100 engines), 29 features; tuning rows 6,905; test engines 100 (25 fail within 30 cycles)
+  FIS inputs (8): ['time_in_cycles', 'mean_sensor_17', 'mean_sensor_4', 'mean_sensor_15', 'mean_sensor_21', 'mean_sensor_3', 'mean_sensor_20', 'mean_sensor_11']
+  Best hyperparameters (5-fold GroupKFold):
+    Linear regression: CV RMSE 19.02
+    Ridge regression   : {'alpha': 316.2278}; CV RMSE 18.929
+    RF regressor       : {'max_depth': 24, 'max_features': 0.5, 'min_samples_leaf': 1, 'n_estimators': 228}; CV RMSE 14.186
+    TSK fuzzy (FIS)    : {'m': 1.5, 'n_rules': 12}; CV RMSE 17.959
+    Logistic regression: {'C': 0.3162, 'class_weight': None}; CV F1 0.900
+    RF classifier      : {'class_weight': 'balanced_subsample', 'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 153}; CV F1 0.897
+  Test set - regression (RUL):
+                     RMSE  RMSE (true capped)     MAE     R2  NASA score
+model                                                                   
+Linear regression  21.522              20.383  16.983  0.732    1005.795
+Ridge regression   21.461              20.316  16.982  0.733     989.167
+Random forest      15.946              14.682  11.783  0.853     406.929
+TSK fuzzy (FIS)    20.818              19.556  15.531  0.749     819.278
+  Test set - classification (fails within 30 cycles):
+                     Accuracy  Precision  Recall     F1  ROC-AUC
+model                                                           
+Logistic regression      0.93      0.950    0.76  0.844    0.984
+Random forest            0.96      0.920    0.92  0.920    0.993
+TSK fuzzy (FIS)          0.90      0.941    0.64  0.762    0.978
+saved M1_tuning_FD001.png
+  Top random-forest features: mean_sensor_4 (0.308), mean_sensor_11 (0.149), mean_sensor_15 (0.130), time_in_cycles (0.101), mean_sensor_2 (0.045), mean_sensor_9 (0.035)
+saved M4_rf_importance_FD001.png
+  FIS rules (12 rules, m=1.5):
+    R1: IF time_in_cycles is VERY LOW AND mean_sensor_17 is VERY LOW AND mean_sensor_4 is VERY LOW AND mean_sensor_15 is VERY LOW AND mean_sensor_21 is VERY HIGH AND mean_sensor_3 is VERY LOW AND mean_sensor_20 is VERY HIGH AND mean_sensor_11 is VERY LOW
+        THEN RUL ~ 124
+    R2: IF time_in_cycles is VERY LOW AND mean_sensor_17 is LOW AND mean_sensor_4 is LOW AND mean_sensor_15 is LOW AND mean_sensor_21 is HIGH AND mean_sensor_3 is LOW AND mean_sensor_20 is HIGH AND mean_sensor_11 is LOW
+        THEN RUL ~ 121
+    R3: IF time_in_cycles is LOW AND mean_sensor_17 is MEDIUM AND mean_sensor_4 is MEDIUM AND mean_sensor_15 is MEDIUM AND mean_sensor_21 is MEDIUM AND mean_sensor_3 is MEDIUM AND mean_sensor_20 is MEDIUM AND mean_sensor_11 is MEDIUM
+        THEN RUL ~ 118
+    R4: IF time_in_cycles is MEDIUM AND mean_sensor_17 is VERY LOW AND mean_sensor_4 is VERY LOW AND mean_sensor_15 is VERY LOW AND mean_sensor_21 is VERY HIGH AND mean_sensor_3 is VERY LOW AND mean_sensor_20 is VERY HIGH AND mean_sensor_11 is VERY LOW
+        THEN RUL ~ 118
+    R5: IF time_in_cycles is LOW AND mean_sensor_17 is MEDIUM AND mean_sensor_4 is MEDIUM AND mean_sensor_15 is MEDIUM AND mean_sensor_21 is MEDIUM AND mean_sensor_3 is MEDIUM AND mean_sensor_20 is MEDIUM AND mean_sensor_11 is MEDIUM
+        THEN RUL ~ 116
+    R6: IF time_in_cycles is HIGH AND mean_sensor_17 is LOW AND mean_sensor_4 is LOW AND mean_sensor_15 is LOW AND mean_sensor_21 is HIGH AND mean_sensor_3 is LOW AND mean_sensor_20 is HIGH AND mean_sensor_11 is LOW
+        THEN RUL ~ 95
+    R7: IF time_in_cycles is HIGH AND mean_sensor_17 is MEDIUM AND mean_sensor_4 is MEDIUM AND mean_sensor_15 is MEDIUM AND mean_sensor_21 is MEDIUM AND mean_sensor_3 is MEDIUM AND mean_sensor_20 is MEDIUM AND mean_sensor_11 is MEDIUM
+        THEN RUL ~ 83
+    R8: IF time_in_cycles is MEDIUM AND mean_sensor_17 is HIGH AND mean_sensor_4 is HIGH AND mean_sensor_15 is HIGH AND mean_sensor_21 is LOW AND mean_sensor_3 is HIGH AND mean_sensor_20 is LOW AND mean_sensor_11 is HIGH
+        THEN RUL ~ 80
+    R9: IF time_in_cycles is HIGH AND mean_sensor_17 is HIGH AND mean_sensor_4 is HIGH AND mean_sensor_15 is HIGH AND mean_sensor_21 is LOW AND mean_sensor_3 is HIGH AND mean_sensor_20 is LOW AND mean_sensor_11 is HIGH
+        THEN RUL ~ 54
+    R10: IF time_in_cycles is VERY HIGH AND mean_sensor_17 is VERY HIGH AND mean_sensor_4 is VERY HIGH AND mean_sensor_15 is VERY HIGH AND mean_sensor_21 is VERY LOW AND mean_sensor_3 is VERY HIGH AND mean_sensor_20 is VERY LOW AND mean_sensor_11 is VERY HIGH
+        THEN RUL ~ 34
+    R11: IF time_in_cycles is VERY HIGH AND mean_sensor_17 is VERY HIGH AND mean_sensor_4 is VERY HIGH AND mean_sensor_15 is VERY HIGH AND mean_sensor_21 is VERY LOW AND mean_sensor_3 is VERY HIGH AND mean_sensor_20 is VERY LOW AND mean_sensor_11 is VERY HIGH
+        THEN RUL ~ 17
+    R12: IF time_in_cycles is VERY HIGH AND mean_sensor_17 is VERY HIGH AND mean_sensor_4 is VERY HIGH AND mean_sensor_15 is VERY HIGH AND mean_sensor_21 is VERY LOW AND mean_sensor_3 is VERY HIGH AND mean_sensor_20 is VERY LOW AND mean_sensor_11 is VERY HIGH
+        THEN RUL ~ 6
+saved M5_fis_membership_FD001.png
+  (96 s)
+
+FD002
+  train rows 53,759 (260 engines), 29 features; tuning rows 18,012; test engines 259 (61 fail within 30 cycles)
+  FIS inputs (8): ['time_in_cycles', 'mean_sensor_4', 'mean_sensor_11', 'mean_sensor_17', 'mean_sensor_2', 'mean_sensor_15', 'mean_sensor_3', 'mean_sensor_20']
+  Best hyperparameters (5-fold GroupKFold):
+    Linear regression: CV RMSE 19.57
+    Ridge regression   : {'alpha': 316.2278}; CV RMSE 19.560
+    RF regressor       : {'max_depth': 24, 'max_features': 0.5, 'min_samples_leaf': 1, 'n_estimators': 228}; CV RMSE 15.126
+    TSK fuzzy (FIS)    : {'m': 1.5, 'n_rules': 12}; CV RMSE 17.298
+    Logistic regression: {'C': 0.0316, 'class_weight': None}; CV F1 0.878
+    RF classifier      : {'class_weight': 'balanced_subsample', 'max_depth': None, 'max_features': 0.33, 'min_samples_leaf': 6, 'n_estimators': 125}; CV F1 0.883
+  Test set - regression (RUL):
+                     RMSE  RMSE (true capped)     MAE     R2  NASA score
+model                                                                   
+Linear regression  31.121              19.118  23.304  0.665   16445.408
+Ridge regression   31.121              19.119  23.304  0.665   16434.456
+Random forest      26.499              14.205  17.919  0.757    8456.121
+TSK fuzzy (FIS)    28.779              17.438  20.774  0.714   10976.122
+  Test set - classification (fails within 30 cycles):
+                     Accuracy  Precision  Recall     F1  ROC-AUC
+model                                                           
+Logistic regression     0.969      0.921   0.951  0.935    0.991
+Random forest           0.954      0.855   0.967  0.908    0.995
+TSK fuzzy (FIS)         0.954      0.930   0.869  0.898    0.987
+saved M1_tuning_FD002.png
+  Top random-forest features: mean_sensor_11 (0.300), mean_sensor_4 (0.209), time_in_cycles (0.107), mean_sensor_15 (0.088), mean_sensor_17 (0.081), mean_sensor_2 (0.028)
+  (290 s)
+
+FD003
+  train rows 24,720 (100 engines), 29 features; tuning rows 8,272; test engines 100 (20 fail within 30 cycles)
+  FIS inputs (8): ['mean_sensor_3', 'mean_sensor_17', 'mean_sensor_11', 'mean_sensor_4', 'mean_sensor_2', 'mean_sensor_13', 'mean_sensor_8', 'time_in_cycles']
+  Best hyperparameters (5-fold GroupKFold):
+    Linear regression: CV RMSE 18.54
+    Ridge regression   : {'alpha': 100.0}; CV RMSE 18.491
+    RF regressor       : {'max_depth': 24, 'max_features': 0.5, 'min_samples_leaf': 1, 'n_estimators': 228}; CV RMSE 12.039
+    TSK fuzzy (FIS)    : {'m': 1.5, 'n_rules': 12}; CV RMSE 16.492
+    Logistic regression: {'C': 100.0, 'class_weight': None}; CV F1 0.907
+    RF classifier      : {'class_weight': None, 'max_depth': 24, 'max_features': 'sqrt', 'min_samples_leaf': 9, 'n_estimators': 243}; CV F1 0.911
+  Test set - regression (RUL):
+                     RMSE  RMSE (true capped)     MAE     R2  NASA score
+model                                                                   
+Linear regression  21.591              20.115  17.041  0.728    1637.956
+Ridge regression   21.570              20.091  17.009  0.728    1616.668
+Random forest      15.914              14.136  11.660  0.852     450.022
+TSK fuzzy (FIS)    20.710              19.233  14.650  0.750    1903.367
+  Test set - classification (fails within 30 cycles):
+                     Accuracy  Precision  Recall     F1  ROC-AUC
+model                                                           
+Logistic regression      0.95      0.941    0.80  0.865    0.994
+Random forest            0.98      0.950    0.95  0.950    0.996
+TSK fuzzy (FIS)          0.94      0.938    0.75  0.833    0.988
+saved M1_tuning_FD003.png
+  Top random-forest features: mean_sensor_3 (0.332), mean_sensor_17 (0.149), mean_sensor_11 (0.145), mean_sensor_9 (0.060), time_in_cycles (0.055), mean_sensor_4 (0.044)
+  (106 s)
+
+FD004
+  train rows 61,249 (249 engines), 29 features; tuning rows 20,508; test engines 248 (53 fail within 30 cycles)
+  FIS inputs (8): ['mean_sensor_11', 'mean_sensor_17', 'mean_sensor_3', 'mean_sensor_4', 'mean_sensor_2', 'time_in_cycles', 'mean_sensor_8', 'mean_sensor_13']
+  Best hyperparameters (5-fold GroupKFold):
+    Linear regression: CV RMSE 20.13
+    Ridge regression   : {'alpha': 10.0}; CV RMSE 20.133
+    RF regressor       : {'max_depth': 24, 'max_features': 0.33, 'min_samples_leaf': 6, 'n_estimators': 138}; CV RMSE 14.629
+    TSK fuzzy (FIS)    : {'m': 2.5, 'n_rules': 10}; CV RMSE 17.443
+    Logistic regression: {'C': 0.3162, 'class_weight': None}; CV F1 0.871
+    RF classifier      : {'class_weight': 'balanced_subsample', 'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 5, 'n_estimators': 153}; CV F1 0.888
+  Test set - regression (RUL):
+                     RMSE  RMSE (true capped)     MAE     R2  NASA score
+model                                                                   
+Linear regression  33.854              22.996  27.412  0.614   10873.190
+Ridge regression   33.857              22.999  27.416  0.614   10877.811
+Random forest      27.505              15.528  20.004  0.746    5206.564
+TSK fuzzy (FIS)    30.178              19.049  22.616  0.694    7534.929
+  Test set - classification (fails within 30 cycles):
+                     Accuracy  Precision  Recall     F1  ROC-AUC
+model                                                           
+Logistic regression     0.940      0.880   0.830  0.854    0.984
+Random forest           0.940      0.828   0.906  0.865    0.988
+TSK fuzzy (FIS)         0.931      0.891   0.774  0.828    0.980
+saved M1_tuning_FD004.png
+  Top random-forest features: mean_sensor_11 (0.195), mean_sensor_3 (0.195), mean_sensor_17 (0.155), mean_sensor_4 (0.075), mean_sensor_8 (0.062), mean_sensor_13 (0.054)
+  (325 s)
+
+Comparison (test set)
+  RMSE (true RUL, uncapped):
+dataset            FD001  FD002  FD003  FD004
+model                                        
+Linear regression  21.52  31.12  21.59  33.85
+Ridge regression   21.46  31.12  21.57  33.86
+Random forest      15.95  26.50  15.91  27.51
+TSK fuzzy (FIS)    20.82  28.78  20.71  30.18
+  NASA score:
+dataset             FD001    FD002   FD003    FD004
+model                                              
+Linear regression  1006.0  16445.0  1638.0  10873.0
+Ridge regression    989.0  16434.0  1617.0  10878.0
+Random forest       407.0   8456.0   450.0   5207.0
+TSK fuzzy (FIS)     819.0  10976.0  1903.0   7535.0
+  F1, fails within 30 cycles:
+dataset              FD001  FD002  FD003  FD004
+model                                          
+Logistic regression  0.844  0.935  0.865  0.854
+Random forest        0.920  0.908  0.950  0.865
+TSK fuzzy (FIS)      0.762  0.898  0.833  0.828
+  ROC-AUC:
+dataset              FD001  FD002  FD003  FD004
+model                                          
+Logistic regression  0.984  0.991  0.994  0.984
+Random forest        0.993  0.995  0.996  0.988
+TSK fuzzy (FIS)      0.978  0.987  0.988  0.980
+saved M2_pred_vs_true.png
+saved M3_roc.png
+saved M6_model_comparison.png
+outputs saved to D:\2026FallClass\Machine Learning\Final Project\modeling_outputs
